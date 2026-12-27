@@ -1,0 +1,119 @@
+/* Icon buttons */
+.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+button.icb{display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:32px}
+button.icb[hidden]{display:none}
+#menu button{display:flex;align-items:center;gap:10px;flex:none}
+#left .power span{display:none}
+/* Motion */
+body .win{transition:transform .28s var(--ease),opacity .22s,left .25s var(--ease),top .25s var(--ease),width .25s var(--ease),height .25s var(--ease),box-shadow .2s,border-radius .2s}
+body .win.min{transform:translate(var(--dx,0),var(--dy,60vh)) scale(.1)}
+#menu:not([hidden]),.picker,.tm-run:not([hidden]),#toast .note{animation:pop .18s var(--ease)}
+.split>div>*,.win[data-id=browser] .scroll>*,#shell>.panel.open .inner>*{animation:in .22s var(--ease) backwards}
+button{transition:transform .12s,background-color .15s,filter .15s,color .15s,border-color .15s}
+#apps img{transition:transform .15s var(--ease)}#apps button:hover img{transform:translateY(-2px)}
+/* Taskbar */
+body #apps button:is(:hover,.run.front),body[data-theme=Dark] #apps button:is(:hover,.run.front){background:transparent;border-color:transparent}
+body #apps button:hover{background:#0a5be61a}body[data-theme=Dark] #apps button:hover{background:#ffffff14}
+#apps .run.front::after{left:8px;width:28px}#apps .run::after{transition:left .2s,width .2s}
+#apps{gap:14px}#bar #find>.ai{margin-left:16px}#tray{right:140px}#shell #bar>[title=Notifications]{right:236px!important}
+/* Search turns into the field */
+#find.open>button:first-child{display:none}
+#find.open input{width:300px;margin:0;height:44px;padding:0 12px 0 40px;background:url(../assets/icons/find.svg) 10px center/22px no-repeat,var(--layer);color:inherit}
+#find input{transition:width .25s var(--ease),opacity .2s}
+body[data-theme=Dark] #tray[src$="desktop.svg"]{content:url(../assets/icons/tray-desktop-dark.svg)}
+/* Dark theme: one elevation system */
+body[data-theme=Dark]{--ink:#F3F5FA;--muted:#A7B0C3;--tint:#161a24b8;--layer:#ffffff0f;--flat:#1c202a;--card:#ffffff0f;--hover:#ffffff1c;--line:#ffffff14;--pop:#262b37f2;--glass:linear-gradient(160deg,#2b303d,#222632);--glass-shadow:0 16px 40px #0009;color-scheme:dark}
+body[data-theme=Dark] #shell{color:var(--ink)}
+body[data-theme=Dark] :is(#menu,.tm-run,.picker,#assistant,#fill){background:var(--pop)!important;color:var(--ink);border-color:var(--line);box-shadow:0 16px 40px #0009;backdrop-filter:blur(24px)}
+body[data-theme=Dark] :is(.win .dash .row,.win[data-id=settings] .split>div .row,.tm-tile,.tm-main,.tm-user,.note,#cards .note,.ntp-links button,.ntp-news button,#fill button,#assistant .bot,#assistant form){background:var(--card)!important;color:var(--ink);box-shadow:0 1px 2px #0005,0 8px 22px #0004}
+body[data-theme=Dark] :is(#left .appgrid .item,#left .recent .file,#left .find-app,#right .qs button[aria-pressed=false],#right .calbox,.news button){background:var(--card)!important;color:var(--ink)}
+body[data-theme=Dark] :is(#left .appgrid .item,#left .recent .file,#right .qs button[aria-pressed=false],#menu button,.tm-run button,#icons button,.files button,.side button):hover{background:var(--hover)!important}
+body[data-theme=Dark] :is(.ntp-search,.win[data-id=notepad] textarea,.win .split input:not([type=range]),#find input){background-color:#0f121a!important;color:var(--ink);border-color:var(--line)}
+body[data-theme=Dark] .win[data-id=taskmgr] :is(.body>.scroll.sheet,table){background:#ffffff08;border-color:var(--line)}
+body[data-theme=Dark] .win[data-id=taskmgr] th{background:#2a2f3c}body[data-theme=Dark] .win[data-id=taskmgr] :is(td,th){border-color:var(--line)}
+body[data-theme=Dark] .win .keys button.num{background:#ffffff17}body[data-theme=Dark] .win .keys button.op{background:#ffffff0a}body[data-theme=Dark] .win .keys button:not(.eq){border-color:var(--line);color:var(--ink)}
+body[data-theme=Dark] :is(.win,.win.top){box-shadow:0 18px 48px #000a}
+body[data-theme=Dark] #bar{box-shadow:0 -8px 24px #0005}
+body .win,body[data-theme=Dark] .win{border-color:var(--accent)!important}
+#tray[src$="desktop.svg"]{height:22px}
+#find.open>.ai{order:1}body #bar #find>.ai:hover{background:#0a5be61a}
+body #find>button:hover{background:#0a5be61a}body[data-theme=Dark] #find>button:hover,body[data-theme=Dark] #bar #find>.ai:hover{background:#ffffff14}
+/* No backgrounds behind any taskbar button, in any state */
+body #bar button:is(*,:hover,:focus,:active),body[data-theme=Dark] #bar button:is(*,:hover,:focus,:active),body #bar #find>.ai:hover,body[data-theme=Dark] #bar #find>.ai:hover{background:transparent;border-color:transparent;box-shadow:none}
+#bar #find>button:hover img{transform:translateY(-2px)}#find img{transition:transform .15s var(--ease)}
+/* Even, roomier spacing */
+#bar #apps{gap:24px}#bar #find>.ai{margin-left:24px}
+#bar #tray{right:120px}#shell #bar>[title=Notifications]{right:218px!important}
+#shell #bar:has(#tray[src$="desktop.svg"])>[title=Notifications]{right:190px!important}
+@media (max-width:1100px){#bar #apps{gap:10px}}
+/* Status icons form one tight group beside the clock */
+#bar #tray{right:102px;height:22px}
+#shell #bar>[title=Notifications]{right:174px!important}
+#shell #bar:has(#tray[src$="desktop.svg"])>[title=Notifications],#shell #bar:has(#tray[src$="desktop-dark.svg"])>[title=Notifications]{right:146px!important}
+/* Tabs are separate chips that never touch the bottom edge */
+body .win .title .chrome .tabs{align-items:center;align-self:center;gap:6px}
+body .win .title .chrome .tab,body .win .title .chrome .tab.on{align-self:center;height:34px;margin:0;border-radius:9px;background:transparent!important;box-shadow:none}
+body .win .title .chrome .tab.on{background:#0b16352e!important}
+body .win .title .chrome .tab:hover{background:#0b16351f!important}
+body[data-theme=Dark] .win .title .chrome .tab.on{background:#ffffff1f!important}
+body[data-theme=Dark] .win .title .chrome .tab:hover{background:#ffffff14!important}
+body .win .title .chrome .tab::before,body .win .title .chrome .tab::after{display:none}
+/* In-app search results and articles */
+.win[data-id=browser] .scroll>:is(h2,h3,p,small,.hit){width:100%;max-width:720px;margin-inline:auto;flex:none}
+.win[data-id=browser] .scroll{user-select:text}
+.win .scroll .hit{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:12px 14px;margin-bottom:8px;border-radius:10px;background:var(--layer);color:inherit;text-align:left}
+.win .scroll .hit b{font-size:15px;color:var(--accent)}body[data-theme=Dark] .win .scroll .hit b{color:#7cc4ff}
+.win[data-id=browser] .scroll p{line-height:1.6;margin-bottom:10px}
+body .win[data-id=browser] .title .chrome .addr{background:#0b163540!important;color:#fff;border:0}
+body .win .title .chrome .tab img{filter:none!important}
+.win[data-id=browser] .scroll>small{display:block}
+/* Title bar labels: dark and weightier; no shadows */
+body .win .title,body .win .title *{text-shadow:none}
+body .win .title>*{filter:none}
+body .win .title :is(.appname,.tab,.tab *,b,small,.np-menu button,.ph-bar button,.writer button,.word,.pills button){color:#05070f!important;font-weight:600}
+body[data-theme=Dark] .win .title :is(.appname,.tab,.tab *,b,small,.np-menu button,.ph-bar button,.writer button,.word,.pills button){color:#fff!important}
+/* Pills: container back, label on the selected or hovered one */
+body .win .title .chrome .pills{display:flex;background:#ffffff73;padding:4px;border-radius:99px;overflow:hidden}
+body[data-theme=Dark] .win .title .chrome .pills{background:#ffffff14}
+body .win .title .chrome .pills button{font-size:13px!important;gap:0!important;min-width:34px;justify-content:center;transition:background-color .25s,padding .3s var(--ease),transform .12s}
+body .win .title .pills img{filter:none}body .win .title .pills svg{fill:currentColor}
+.pills .lb{display:inline-block;max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width .35s var(--ease),opacity .25s,margin .35s var(--ease)}
+.pills button:is(:hover,:focus-visible,[aria-pressed=true]) .lb{max-width:130px;opacity:1;margin-left:6px}
+body .win .title .chrome .pills button:not([aria-pressed=true]):hover{background:#0b16351a}
+body .win .title .chrome .pills button[aria-pressed=true],body .win .title .chrome .pills button[aria-pressed=true] *{color:#fff!important}
+body .win .title .pills button[aria-pressed=true] img{filter:brightness(0) invert(1)}
+/* 54px taskbar */
+#bar{height:54px}#stage,#shell>#over{bottom:54px}body[data-s=desktop] #wall,#left,#right{bottom:54px}#assistant{bottom:64px}#shell>#toast{bottom:68px}
+#apps button{width:40px;height:40px}#apps img{width:28px}#find.open input{height:40px}
+/* Taskbar interaction */
+#apps img,#apps .logo,#find img{transition:transform .25s cubic-bezier(.2,1.6,.4,1)}
+#apps button:hover :is(img,.logo),#bar #find>button:hover img{transform:translateY(-3px) scale(1.14)}
+#apps button:active :is(img,.logo),#bar #find>button:active img{transform:scale(.86)}
+#bar>[title=Notifications],#clock,#tray{transition:transform .2s var(--ease),opacity .2s}#bar>[title=Notifications]:hover,#clock:hover{transform:translateY(-2px)}
+/* State animation */
+button,.row,.thumb,.files button,input,select,.tm-res{transition:transform .14s var(--ease),background-color .2s,color .2s,border-color .2s,opacity .2s,box-shadow .2s,filter .2s,outline-offset .15s}
+button:not(:disabled):active{transform:scale(.95)}
+#menu button:hover,.side button:hover{transform:translateX(2px)}
+.files button:hover,.walls button:hover,#right .qs button:hover,#left .appgrid .item:hover,#icons button:hover{transform:translateY(-2px)}
+.switch::after,.tm-switch::after{transition:transform .25s cubic-bezier(.2,1.5,.4,1),translate .25s cubic-bezier(.2,1.5,.4,1),background-color .2s}
+input[type=range]::-webkit-slider-thumb{transition:transform .15s}input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
+#menu,#assistant,#over,.tm-run,#toast .note{transition:opacity .18s,transform .18s,display .18s allow-discrete}
+#menu[hidden],#over[hidden],.tm-run[hidden]{opacity:0}
+/* Open and close: a plain fade */
+body .win{transition:transform .28s var(--ease),opacity .28s ease,left .25s var(--ease),top .25s var(--ease),width .25s var(--ease),height .25s var(--ease)}
+body .win.closing{opacity:0;transform:scale(.97);pointer-events:none}
+/* Right panel */
+#right .inner{overflow-x:hidden}
+#right:not(.rail) .qs button{justify-content:flex-start;height:56px}
+#right:not(.rail) .calbox{flex:none;min-height:0}#right .calbox .cal{flex:none;grid-auto-rows:34px}
+#right.rail .inner{padding:10px 0;align-items:center;gap:8px}
+#right.rail .qs{display:flex;flex-direction:column;gap:8px}
+body #right.rail .inner :is(.qs button,.mini){width:44px;height:44px;min-height:44px;flex:none;padding:0;display:grid;place-items:center;border-radius:12px}
+#right.rail .qs button span{display:none}
+#right.rail .qs svg{width:20px;height:20px}
+#shell .edge:hover,#shell .edge:focus-visible{background:var(--accent);opacity:.45}
+body .win .title .chrome .pills button:not([aria-pressed=true]) img{filter:none!important}
+body .win .title .chrome .pills button[aria-pressed=true] img{filter:brightness(0) invert(1)!important}
+body .win .title .chrome .pills button:not([aria-pressed=true]) svg{fill:#05070f}
+body[data-theme=Dark] .win .title .chrome .pills button:not([aria-pressed=true]) svg{fill:#fff}

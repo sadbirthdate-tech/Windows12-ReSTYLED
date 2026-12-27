@@ -1,0 +1,13 @@
+(()=>{const D=OS.state.data,{el}=OS.ui;
+const b=el('button','ai','<img src="assets/icons/set-AI.svg" alt="">');b.title='Assistant';b.setAttribute('aria-label','Assistant');document.querySelector('#find>button').after(b);
+const p=el('aside','',`<header><img src="assets/icons/set-AI.svg" alt=""><b>Assistant</b><small>Concept preview</small><button aria-label="Close">✕</button></header><div class="log" aria-live="polite"><h2></h2><p>What would you like to do?</p></div><div class="chips"></div><form><input placeholder="Ask anything" aria-label="Ask the assistant"><button aria-label="Send">↑</button></form>`);p.id='assistant';p.hidden=true;document.getElementById('shell').append(p);
+const log=p.querySelector('.log'),input=p.querySelector('input');
+const say=(t,c)=>{const m=el('div',c);m.textContent=t;log.append(m);log.scrollTop=log.scrollHeight};
+const ask=t=>{if(!t.trim())return;say(t,'me');const wait=el('div','bot typing','<i></i><i></i><i></i>');log.append(wait);log.scrollTop=log.scrollHeight;setTimeout(()=>{wait.remove();const k=t.toLowerCase();say('Demo reply: '+(k.includes('file')?'You have a few folders and documents. The newest work looks to be in Projects.':k.includes('desktop')?'I would group your desktop icons by type and keep Recycle Bin in the corner.':k.includes('mail')?'“Hi, here is a quick update on the project. More soon.”':k.includes('screen')?'This is your desktop, with the taskbar below and your open windows above it.':'I can help with that once a real model is connected.'),'bot')},900)};
+['Summarize files','Tidy desktop','Draft email','Explain screen'].forEach(t=>{const c=el('button');c.textContent=t;c.onclick=()=>ask(t);p.querySelector('.chips').append(c)});
+p.querySelector('form').onsubmit=e=>{e.preventDefault();ask(input.value);input.value=''};
+p.onkeydown=e=>{e.stopPropagation();if(e.key==='Escape')p.hidden=true};
+p.querySelector('header button').onclick=()=>p.hidden=true;
+OS.assistant=()=>{p.hidden=false;p.querySelector('h2').textContent='Hello, '+D.user;input.focus()};
+b.onclick=()=>p.hidden?OS.assistant():p.hidden=true;
+document.body.classList.toggle('no-ai',!!D.ai&&!D.ai.assistant);})();
