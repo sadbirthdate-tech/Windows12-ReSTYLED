@@ -1,0 +1,6 @@
+Copyright (c) 2026 [Your Name]. All rights reserved.
+
+You may view this code and visit the demo. No permission is granted to
+copy, modify, distribute or reuse any part of it without written consent.
+
+Third-party assets remain under their own licenses.
