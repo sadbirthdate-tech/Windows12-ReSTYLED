@@ -20,9 +20,12 @@ new MutationObserver(()=>{const box=$('right').firstChild;if(D.laptop&&bat&&!box
 /* desktop icon grid */
 const V=D.view=D.view||{size:'Medium',auto:false,grid:true,show:true};D.iconPos=D.iconPos||{};
 const dim=()=>{const f={Small:.8,Medium:1,Large:1.35}[V.size]*(D.prefs?.scale||1);return{f,w:Math.round(88*f),h:Math.round(86*f)}};
-function layout(){const{f,w,h}=dim(),rows=Math.max(1,Math.floor((stage.clientHeight||innerHeight-54)/h)),used=new Set,list=[...icons.children];icons.classList.toggle('none',!V.show);
+function layout(){const{f,w,h}=dim(),rows=Math.max(1,Math.floor((stage.clientHeight||innerHeight-54)/h)),used=new Set,list=[...icons.children];const W=stage.clientWidth||innerWidth,H=stage.clientHeight||innerHeight-54,cols=Math.max(1,Math.floor((W-16)/w)),
+  loose=list.filter(b=>V.auto||!D.iconPos[b.textContent]),lines=Math.ceil(loose.length/cols),taken=list.filter(b=>!loose.includes(b)).map(b=>D.iconPos[b.textContent]);let k=0;
+ const slot=()=>{for(;;k++){const r=Math.floor(k/cols),n=r<lines-1?cols:loose.length-r*cols||cols,p=[Math.round((W-Math.min(n,cols)*w)/2)+4+k%cols*w,H-12-(Math.max(lines,r+1)-r)*h];if(r>=lines||!taken.some(t=>Math.abs(t[0]-p[0])<w-8&&Math.abs(t[1]-p[1])<h-4)){k++;return p}}};
+ icons.classList.toggle('none',!V.show);
  const free=()=>{let i=0;while(used.has(Math.floor(i/rows)+','+i%rows))i++;return[Math.floor(i/rows),i%rows]};
- list.forEach(b=>{const key=b.textContent;let p=!V.auto&&D.iconPos[key],c;if(p){c=[Math.round((p[0]-8)/w),Math.round((p[1]-8)/h)];if(V.grid){if(used.has(c+''))c=free();p=[8+c[0]*w,8+c[1]*h]}}else{c=free();p=[8+c[0]*w,8+c[1]*h]}used.add(c+'');
+ list.forEach(b=>{const key=b.textContent;let p=!V.auto&&D.iconPos[key],c;if(p){c=[Math.round((p[0]-8)/w),Math.round((p[1]-8)/h)];if(V.grid){if(used.has(c+''))c=free();p=[8+c[0]*w,8+c[1]*h]}}else p=slot();if(c)used.add(c+'');
   Object.assign(b.style,{left:Math.max(0,Math.min(p[0],(stage.clientWidth||innerWidth)-w))+'px',top:Math.max(0,Math.min(p[1],(stage.clientHeight||innerHeight-54)-h))+'px',width:w-8+'px',height:h-4+'px'});b.style.setProperty('--ic',34*f+'px')})}
 new MutationObserver(layout).observe(icons,{childList:true});new ResizeObserver(layout).observe(stage);
 icons.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||e.button)return;const sx=e.clientX,sy=e.clientY,x=b.offsetLeft,y=b.offsetTop;let moved=false;
@@ -41,6 +44,7 @@ function desktopMenu(x,y){const F=OS.fsapi,set=(k,v)=>{V[k]=v;if(k==='size'||(k=
  ['Sort by ›',()=>sub(x,y,['Name','Size','Item type'].map(s=>[s,()=>sort(s)]))],['Refresh',refresh],
  ...(F.hasClip()?[['Paste',()=>F.paste(['Desktop'])]]:[]),...(D.bin.length?[['Undo delete',()=>F.restore([D.bin.at(-1).node.name])]]:[]),
  ['New ›',()=>sub(x,y,[['Folder',()=>F.make(['Desktop'],true)],['Text Document',()=>F.make(['Desktop'])]])],
+ ['Open in Terminal',()=>F.terminalAt?F.terminalAt(['Desktop']):OS.fileOps.terminalAt(['Desktop'])],['Task Manager',()=>OS.ui.open('taskmgr')],
  ['Display settings',()=>settings('System')],['Personalize',()=>settings('Personalization')],
  ['Next desktop background',()=>{const a=['light','dark','dusk','meadow'];D.wall=a[(a.indexOf(document.body.dataset.wall)+1)%4];document.body.dataset.wall=D.wall;save()}],
  ['Open in Terminal',()=>{open('terminal');setTimeout(()=>{const i=wins.terminal.querySelector('[aria-label=Command]');i.value='cd Desktop';i.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'}))},50)}]])}
@@ -55,5 +59,5 @@ function adjust(w,size){const o=[w.offsetLeft,w.offsetTop,w.offsetWidth,w.offset
  function end(){removeEventListener('pointermove',move);removeEventListener('keydown',key,true);removeEventListener('pointerdown',click,true);document.body.style.cursor='';w.style.transition=''}
  addEventListener('pointermove',move);addEventListener('keydown',key,true);setTimeout(()=>addEventListener('pointerdown',click,true))}
 stage.addEventListener('contextmenu',e=>{const bar=e.target.closest('.win .title');if(!bar||e.defaultPrevented&&e.target.closest('.tab'))return;e.preventDefault();const w=bar.parentElement,id=Object.keys(wins).find(k=>wins[k]===w),max=w.classList.contains('max'),[mi,mx,x]=bar.querySelectorAll(':scope>button');
- show(e.clientX,e.clientY,[...(max?[['Restore',()=>mx.click()]]:[['Move',()=>adjust(w,false)],['Size',()=>adjust(w,true)]]),['Minimize',()=>mi.click()],...(max?[]:[['Maximize',()=>mx.click()]]),['Close',()=>x.click()]])},true);
+ show(e.clientX,e.clientY,[...(max?[['Restore',()=>mx.click()]]:[['Move',()=>adjust(w,false)],['Size',()=>adjust(w,true)]]),['Minimize',()=>mi.click()],...(max?[]:[['Maximize',()=>mx.click()]]),['Close',()=>x.click()],...(id&&id.split('#')[0]!=='explorer'?[['End task',()=>close(id)]]:[]),['Task Manager',()=>OS.ui.open('taskmgr')]])},true);
 layout();})();

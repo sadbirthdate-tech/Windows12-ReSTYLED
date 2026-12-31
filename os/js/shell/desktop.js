@@ -67,6 +67,7 @@ stage.oncontextmenu=e=>{e.preventDefault();if(e.target===stage||e.target===$('ic
 addEventListener('pointerdown',e=>{if(!menu.contains(e.target)&&!start.contains(e.target))menu.hidden=true});addEventListener('keydown',e=>{if(e.key==='Escape')menu.hidden=true});
 $('peek').onclick=()=>{const l=Object.values(wins),all=l.every(w=>w.classList.contains('min'));l.forEach(w=>w.classList.toggle('min',!all))};
 const tick=()=>{const d=new Date();$('clock').innerHTML=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',hour12:D.clock==='12-hour'})+'<br>'+d.toLocaleDateString()};tick();setInterval(tick,1000);
+OS.endTask=id=>Object.keys(wins).filter(k=>k.split('#')[0]===id).forEach(close);
 OS.showPic=n=>{OS.pic=n;open('photos');wins.photos.pick?.()};OS.ui={wins,close,ask,apps,open,show,el,img,start,powerItems:()=>powerList()};
 let y0=null;const lock=$('lock');lock.addEventListener('pointerdown',e=>y0=e.clientY);lock.addEventListener('pointermove',e=>{if(y0!==null)lock.style.transform=`translateY(${Math.min(0,e.clientY-y0)}px)`});
 lock.addEventListener('pointerup',e=>{const up=y0-e.clientY>80;y0=null;lock.style.transform='';if(up)OS.go('login')});

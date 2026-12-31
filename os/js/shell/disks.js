@@ -6,7 +6,7 @@ if(!D.disks){D.disks=[
  {model:'SATA SSD',size:1000,parts:[{kind:'vol',letter:'D',label:'Data',fs:'NTFS',size:600,base:212},{kind:'free',size:400}]}];
  D.fs.kids.push({name:'Local Disk (C:)',vol:'C',kids:[dir('Program Files',[dir('Edge',[],true),dir('Notepad',[],true)],true),dir('Users',[],true),dir('Windows',[dir('System32',[file('kernel.dll'),file('drivers.sys')],true),file('win.ini','[fonts]')],true)]},
   {name:'Data (D:)',vol:'D',kids:[dir('Backups'),dir('Games'),dir('Media',[{name:'readme.txt',text:'This drive is for your large files.'}])]});save()}
-const bytes=n=>n.kids?n.kids.reduce((s,k)=>s+bytes(k),0):/\.(png|jpg)$/i.test(n.name)?2.4e6:/\.mp4$/i.test(n.name)?48e6:new Blob([n.text||'']).size;
+const bytes=n=>n.kids?n.kids.reduce((s,k)=>s+bytes(k),0):/\.(png|jpg)$/i.test(n.name)?2.4e6:/\.mp4$/i.test(n.name)?48e6:n.bytes??new Blob([n.text||'']).size;
 // The user folders under This PC live on C:, so they count against it.
 function used(l){const p=part(l),n=node(l);let b=n?bytes(n):0;if(l==='C')b+=D.fs.kids.filter(k=>!k.vol).concat((D.bin||[]).map(x=>x.node)).reduce((s,k)=>s+bytes(k),0);return Math.min(p.size,p.base+b/1e9)}
 const gb=v=>v>=1000?+(v/1000).toFixed(2)+' TB':+v.toFixed(1)+' GB';

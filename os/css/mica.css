@@ -1,0 +1,7 @@
+/* Mica on every remaining surface, light and dark. Inactive windows stay flat, as in Windows. */
+body .ctx,body #menu,body .dlg,body .picker,body .tm-run,body #assistant,body #fill,body .fly,body #toast .note,body #bar,body #shell>.panel,body .win.top,
+body[data-theme=Dark] :is(.ctx,#menu,.dlg,.picker,.tm-run,#assistant,#fill,.fly,#toast .note,#bar,.win.top),body[data-theme=Dark] #shell>.panel{background:linear-gradient(var(--tint),var(--tint)),var(--mica) center/100vw 100vh fixed!important}
+body.solid :is(.ctx,#menu,.dlg,.picker,.tm-run,#assistant,#fill,.fly,#toast .note,#bar,.panel,.win.top){background:var(--flat)!important}
+/* entry animations use transforms, which would unpin a fixed background */
+body :is(.ctx,#menu,.picker,.tm-run){animation-name:micain}@keyframes micain{from{opacity:0}}
+.ic{fill:currentColor!important;stroke:none!important}#menu .chev{margin-left:auto;width:13px;height:13px}

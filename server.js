@@ -17,7 +17,7 @@ http.createServer((req,res)=>{
  let p;try{p=decodeURIComponent(req.url.split('?')[0])}catch{return send(res,400,'{}')}
  if(p==='/api/status')return send(res,200,JSON.stringify({ai:!!KEY}));
  if(p==='/api/chat'&&req.method==='POST')return chat(req,res);
- const file=path.join(ROOT,p.endsWith('/')?p+'index.html':p);
+ const file=path.join(ROOT,p.endsWith('/')?p+(p==='/'?'instant.html':'index.html'):p);
  if(!file.startsWith(ROOT+path.sep))return send(res,403,'{}');
  fs.readFile(file,(e,data)=>e?send(res,404,'Not found','text/plain'):send(res,200,data,TYPES[path.extname(file)]||'application/octet-stream'))})
 .on('error',e=>{if(e.code==='EADDRINUSE'){console.log(`Port ${PORT} is busy. If Windows 12 is already running, it is at ${URL_}`);openBrowser()}else console.error(e.message)})

@@ -31,11 +31,11 @@ const tile=cascade=>{const list=shown();list.forEach(w=>w.classList.remove('min'
   else snap(w,[(i%cols)/cols,Math.floor(i/cols)/rows,1/cols,1/rows])});$('fill')?.remove();stage.querySelectorAll('.offered').forEach(w=>w.classList.remove('offered'))};
 const showDesktop=()=>$('peek').click();
 bar.addEventListener('contextmenu',e=>{if(e.defaultPrevented||e.target.closest('input'))return;e.preventDefault();hideAll();
- if(e.target.closest('#clock'))return show(e.clientX,e.clientY,[['Adjust date and time',()=>settings('Time')],['Notification settings',()=>settings('System')]]);
+ if(e.target.closest('#clock'))return show(e.clientX,e.clientY,[['Adjust date and time',()=>settings('Time')],['Notification settings',()=>settings('System')],['Personalize',()=>settings('Personalization')],['Task Manager',()=>open('taskmgr')]]);
  if(e.target.closest('#traybtns'))return show(e.clientX,e.clientY,[['Network settings',()=>settings('Network')],['Sound settings',()=>settings('System')]]);
  const some=shown().length;
  show(e.clientX,e.clientY,[['Task Manager',()=>open('taskmgr')],...(some?[['Cascade windows',()=>tile(true)],['Tile windows',()=>tile(false)],['Show desktop',showDesktop]]:[]),
-  [D.prefs.left?'Center taskbar icons':'Align taskbar icons left',()=>{D.prefs.left=!D.prefs.left;document.body.classList.toggle('bar-left',D.prefs.left);save()}],['Taskbar settings',()=>settings('Personalization')]])});
+  [D.prefs.left?'Center taskbar icons':'Align taskbar icons left',()=>{D.prefs.left=!D.prefs.left;document.body.classList.toggle('bar-left',D.prefs.left);save()}],['File Explorer',()=>open('explorer')],['Settings',()=>open('settings')],['Taskbar settings',()=>settings('Personalization')]])});
 
 /* ---- Run ---- */
 const RUN={notepad:'notepad',calc:'calculator',calculator:'calculator',explorer:'explorer',cmd:'terminal',terminal:'terminal',wt:'terminal',taskmgr:'taskmgr',settings:'settings',edge:'browser',browser:'browser',photos:'photos'};
@@ -45,7 +45,7 @@ function run(){hideAll();const f=el('form','fly');f.id='run';const i=el('input')
  f.onkeydown=e=>{e.stopPropagation();if(e.key==='Escape')f.remove()}}
 
 /* ---- Start button right-click (Win+X menu) ---- */
-const quick=(x,y)=>show(x,y,[['Installed apps',()=>settings('Apps')],['System',()=>settings('System')],['Network connections',()=>settings('Network')],['Terminal',()=>open('terminal')],['Task Manager',()=>open('taskmgr')],['Settings',()=>open('settings')],['File Explorer',()=>open('explorer')],['Search',()=>$('find').firstElementChild.click()],['Run',run],
+const quick=(x,y)=>show(x,y,[['Installed apps',()=>settings('Apps')],['System',()=>settings('System')],['Network connections',()=>settings('Network')],['Device Manager',()=>open('devmgr')],['Computer Management',()=>open('compmgmt')],['Terminal',()=>open('terminal')],['Task Manager',()=>open('taskmgr')],['Settings',()=>open('settings')],['File Explorer',()=>open('explorer')],['Search',()=>$('find').firstElementChild.click()],['Run',run],
  ['Shut down or sign out ›',()=>show(x,y,[...powerItems(),['‹ Back',()=>quick(x,y)]])],['Desktop',showDesktop]]);
 start.addEventListener('contextmenu',e=>{e.preventDefault();e.stopPropagation();hideAll();quick(e.clientX,e.clientY)});
 

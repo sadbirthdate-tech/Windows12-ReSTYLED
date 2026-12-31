@@ -8,7 +8,7 @@ A frontend manual, full reimplementation of the famous, conceptual Windows 12 OS
 
 **The easy way:** install Node.js 18 or newer (once), then double-click `start.bat` (Windows) or `start.command` (macOS), or run `./start.sh` (Linux). Your browser opens at http://localhost:8712. There is nothing else to install.
 
-**Note:** `index.html` runs the installer before you try the OS out. (Not Recommended) Or, open `instant.html` (http://localhost:8712/instant.html) to immediately boot the OS after the PC boots up!
+**Note:** http://localhost:8712 opens `instant.html`, which boots straight into the OS. The installer is still incomplete; to try it, open http://localhost:8712/index.html.
 
 For a better experience, use Chrome or Edge, then right-click the desktop and choose **Full screen**. The Win key and Alt+Tab will work inside the OS, and holding Esc leaves it. F11 still works too.
 

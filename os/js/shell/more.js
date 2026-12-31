@@ -46,7 +46,7 @@ bar.addEventListener('contextmenu',e=>{const b=e.target.closest('[data-app]');if
  e.preventDefault();e.stopImmediatePropagation();const id='notepad',w=wins[id],pinned=D.pins.includes(id);
  show(e.clientX,e.clientY,[...recent.map(d=>['Recent: '+d.name,()=>{if(wins[id])close(id);setTimeout(()=>{OS.doc=d;open(id)},320)}]),
   [apps[id].name,()=>open(id)],[pinned?'Unpin from taskbar':'Pin to taskbar',()=>{D.pins=pinned?D.pins.filter(x=>x!==id):[...D.pins,id];save();b.hidden=!D.pins.includes(id)&&!wins[id]}],
-  ...(w?[['Close window',()=>w.dirty?ask(['Close without saving'],()=>close(id)):close(id)]]:[])])},true);
+  ...(w?[['End task',()=>OS.endTask(id)],['Close window',()=>w.dirty?ask(['Close without saving'],()=>close(id)):close(id)]]:[])])},true);
 })();
 /* sign-in transition: add .signin to the body for a moment when the desktop appears after the login screen */
 (()=>{const b=document.body;let prev=b.dataset.s,t;new MutationObserver(()=>{const s=b.dataset.s;if(s==='desktop'&&(prev==='login'||prev==='welcome')&&!matchMedia('(prefers-reduced-motion:reduce)').matches){b.classList.add('signin');clearTimeout(t);t=setTimeout(()=>b.classList.remove('signin'),1600)}prev=s}).observe(b,{attributes:true,attributeFilter:['data-s']})})();

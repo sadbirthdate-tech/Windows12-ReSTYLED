@@ -6,7 +6,7 @@ const say=(t,c)=>{const m=el('div',c);m.textContent=t;log.append(m);log.scrollTo
 /* Groq free tier. The key is pasted by the user and kept in this browser only. */
 /* Put your Groq key between the quotes. Anyone who has these files can read it. */
 const KEY='';
-const LIMIT=3,MODEL='openai/gpt-oss-20b',history=[];let busy=false;
+const LIMIT=20,MODEL='openai/gpt-oss-20b',history=[];let busy=false;
 let server=false;
 const key=()=>server||KEY||D.groqKey;
 if(location.protocol.startsWith('http'))fetch('api/status').then(r=>r.ok?r.json():null).then(s=>{server=!!s?.ai;paint()}).catch(()=>{});
@@ -19,6 +19,11 @@ const paint=()=>{const left=LIMIT-used();keyRow.hidden=!!key();const out=!!key()
  p.querySelector('header small').textContent=key()?'Groq':'Concept preview'};
 keyRow.onsubmit=e=>{e.preventDefault();const v=keyRow.firstChild.value.trim();if(!v)return;D.groqKey=v;keyRow.firstChild.value='';OS.state.save();paint();input.focus()};
 const demo=k=>'Demo reply: '+(k.includes('file')?'You have a few folders and documents. The newest work looks to be in Projects.':k.includes('desktop')?'I would group your desktop icons by type and keep Recycle Bin in the corner.':k.includes('mail')?'“Hi, here is a quick update on the project. More soon.”':k.includes('screen')?'This is your desktop, with the taskbar below and your open windows above it.':'Add a Groq API key to get real answers.');
+/* AI actions in menus share the key, the model and the daily limit with the chat. */
+OS.ai={ready:()=>!!key(),async run(prompt){if(used()>=LIMIT)throw Error('Daily AI limit reached.');
+ let res;try{res=await fetch(server?'api/chat':'https://api.groq.com/openai/v1/chat/completions',{method:'POST',signal:AbortSignal.timeout(20000),headers:{'Content-Type':'application/json',...(server?{}:{Authorization:'Bearer '+key()})},body:JSON.stringify({model:MODEL,reasoning_effort:'low',max_completion_tokens:600,messages:[{role:'user',content:prompt.slice(0,2000)}]})})}catch{throw Error('Could not reach Groq. Check your connection.')}
+ if(!res.ok)throw Error(res.status===401?'Groq did not accept the key.':res.status===429?'Groq’s limit was reached. Try again later.':`Groq returned an error (${res.status}).`);
+ const out=(await res.json()).choices?.[0]?.message?.content?.trim();if(!out)throw Error('No answer came back. Try again.');D.aiUsed=used()+1;D.aiDay=today();OS.state.save();paint();return out}};
 const ask=async t=>{t=t.trim().slice(0,500);if(!t||busy||(key()&&used()>=LIMIT))return;busy=true;say(t,'me');const wait=el('div','bot typing','<i></i><i></i><i></i>');log.append(wait);log.scrollTop=log.scrollHeight;let reply;
  try{if(!key()){await new Promise(r=>setTimeout(r,600));reply=demo(t.toLowerCase())}
   else{const res=await fetch(server?'api/chat':'https://api.groq.com/openai/v1/chat/completions',{method:'POST',signal:AbortSignal.timeout(20000),headers:{'Content-Type':'application/json',...(server?{}:{Authorization:'Bearer '+key()})},

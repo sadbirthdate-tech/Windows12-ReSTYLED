@@ -1,6 +1,6 @@
 # Windows 12 concept: summary of changes
 
-Project: `win12-context-menus.zip`. Open `os/index.html` (with installer) or `os/instant.html` (without).
+Project: `win12-context-menus.zip`. Open `os/instant.html` (default) or `os/index.html` (with the incomplete installer).
 
 ## Look
 - White border lines removed; window borders use the accent color.

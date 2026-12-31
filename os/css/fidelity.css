@@ -378,7 +378,7 @@ body[data-theme=Dark] #island{background:#10121a;color:#fff;box-shadow:0 14px 34
 .picker .picks button{display:flex;flex:none;align-items:center;gap:8px;padding:5px 8px;border:0;border-radius:6px;background:none;color:inherit;text-align:left}.picker .picks button:hover{background:#0a5be61f}.picks img{width:18px}
 .pick-foot{display:flex;gap:8px}.pick-foot input{flex:1;min-width:0}.picker .pick-foot button{border:0;border-radius:6px;padding:0 16px;background:#8892a826;color:inherit}.picker .pick-foot button.ok{background:var(--accent);color:#fff}
 body[data-theme=Dark] .picker{background:#282C35;color:#F2F4F8}body[data-theme=Dark] .picker option{background:#282C35}
-.win .files.list>button{display:grid!important;grid-template-columns:20px minmax(90px,1fr) 150px 110px 60px;align-items:center;gap:8px;width:100%;text-align:left}.files.list>button img{width:18px;height:18px}.files.list>button small{opacity:.7;white-space:nowrap;overflow:hidden}
+.win .files.list>button{display:grid!important;grid-template-columns:20px minmax(90px,1fr) 150px 110px 80px;align-items:center;gap:8px;width:100%;text-align:left}.files.list>button img{width:18px;height:18px}.files.list>button small{opacity:.7;white-space:nowrap;overflow:hidden}
 
 /* No white border lines */
 #bar,body[data-theme=Dark] #bar{box-shadow:none}
