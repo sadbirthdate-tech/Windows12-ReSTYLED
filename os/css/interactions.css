@@ -1,0 +1,89 @@
+/* Light theme: dark ink on the pale title bars (dark theme keeps white) */
+body:not([data-theme=Dark]) .win .title,
+body:not([data-theme=Dark]) .win .title :is(button,input,.tab,.appname,b,small){color:var(--ink)}
+body:not([data-theme=Dark]) .win .title input::placeholder{color:var(--muted)}
+body:not([data-theme=Dark]) .win .title :is(.nav img,.chrome button>img[src$=".svg"],.pills button img){filter:brightness(0) opacity(.82)}
+body:not([data-theme=Dark]) .win .title .chrome .tab img[src$=".svg"]{filter:none}
+body:not([data-theme=Dark]) .win .title .pills svg{fill:var(--ink)}
+body:not([data-theme=Dark]) .win .title .chrome .pills button[aria-pressed=true],
+body:not([data-theme=Dark]) .win .title .chrome .pills button[aria-pressed=true] *{color:#fff!important}
+body:not([data-theme=Dark]) .win .title .chrome .pills button[aria-pressed=true] img{filter:brightness(0) invert(1)!important}
+body:not([data-theme=Dark]) .win .title .chrome .pills button[aria-pressed=true] svg{fill:#fff}
+body:not([data-theme=Dark]) .win .title .np-save{color:#fff}
+body:not([data-theme=Dark]) .win[data-id=browser] .title .chrome .addr{background:#ffffffc7!important;color:var(--ink)}
+body:not([data-theme=Dark]) .win[data-id] .title>button:hover{background:#0b16351f!important}
+body:not([data-theme=Dark]) .win[data-id] .title>button.x:hover{background:#d92b2b!important;color:#fff}
+
+/* Shared flyout surface: snap assistant, taskbar previews, tray flyouts, Run */
+#shell>.fly{position:absolute;z-index:8;padding:12px;border-radius:14px;background:#f6f8fdf5;color:var(--ink);box-shadow:0 16px 40px #0a2a6a40;border:1px solid #8892a840;backdrop-filter:blur(20px);animation:fly .15s var(--ease)}
+body[data-theme=Dark] #shell>.fly{background:#262b37f5;box-shadow:0 16px 40px #0009;border-color:#ffffff1c}
+@keyframes fly{from{opacity:0;translate:0 6px}}
+.fly button{background:#8892a826;color:inherit;border-radius:8px;padding:6px 10px;min-height:34px}
+.fly button:hover{background:#8892a84d}
+.fly button[aria-pressed=true]{background:var(--accent);color:#fff}
+#shell>#snapfly{display:grid;grid-template-columns:repeat(3,100px);gap:10px}
+#snapfly>div{position:relative;height:66px}
+#snapfly button{position:absolute;min-height:0;padding:0;border-radius:4px;border:1px solid #8892a899;box-sizing:border-box}
+#snapfly button:hover,#snapfly button:focus-visible{background:var(--accent)}
+#shell>.tbprev{bottom:70px;width:236px;padding:8px}
+.tbprev header{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;margin-bottom:6px}
+.tbprev header button{min-height:26px;padding:0 8px;background:none}
+.tbprev .view2{overflow:hidden;position:relative;border-radius:8px;cursor:pointer;margin:auto}
+.tbprev .view2>.win{pointer-events:none}
+#shell>.sys{right:12px;bottom:72px;width:300px;display:flex;flex-direction:column;gap:8px}
+.sys h3{margin:0;font-size:14px}.sys input[type=range]{width:100%}.sys .line{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#traybtns{position:absolute;right:124px;top:0;bottom:0;display:flex;z-index:2}
+body #bar #traybtns button{flex:1;padding:0;min-width:0;position:relative}
+body #bar #traybtns button:hover{box-shadow:inset 0 -3px var(--accent)}
+#traybtns button.muted::after{content:"";position:absolute;left:3px;right:3px;top:50%;height:2px;background:#d92b2b;rotate:-45deg}
+#shell>#run{left:14px;bottom:76px;width:340px;display:flex;flex-direction:column;gap:8px}
+#run input{padding:8px;border-radius:8px;border:1px solid #9DB4E0;background:#fff;color:#1B1F2A}
+
+/* Box selection */
+#marquee{position:absolute;border:1px solid var(--accent);background:#0a5be633;pointer-events:none;z-index:3;border-radius:2px}
+#icons button.sel{background:#ffffff80!important;box-shadow:inset 0 0 0 1px var(--accent)}
+body[data-theme=Dark] #icons button.sel{background:#ffffff2b!important}
+.files{position:relative;user-select:none}.files button.sel{box-shadow:inset 0 0 0 1px var(--accent)}
+#stage.peeking>.win{opacity:.08}
+
+/* tray hit areas sit exactly over the tray icon */
+#traybtns{right:102px}
+#shell #bar>[title=Notifications]{right:184px!important}
+#shell #bar:has(#tray[src*="desktop"])>[title=Notifications]{right:156px!important}
+/* left-aligned taskbar: Search and Assistant take their own space */
+.bar-left #bar #find{position:static;order:-1;margin-right:24px}
+.bar-left #bar{padding-left:12px}
+/* Start: only the content under the search box scrolls */
+#left>.inner{overflow:hidden}
+#left .st-scroll{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:10px}
+#shell>.xfer{left:50%;top:40%;transform:translate(-50%,-50%);width:340px;display:flex;flex-wrap:wrap;gap:8px;z-index:9}.xfer>:is(b,progress,label){width:100%}
+.ghost{position:fixed;z-index:99;pointer-events:none;padding:4px 10px;border-radius:8px;background:var(--accent);color:#fff;font-size:12px}
+img.shot{object-fit:cover;border-radius:4px}
+body.bar-small #apps img{width:22px}
+.win.hung>.body{filter:grayscale(1) opacity(.55);pointer-events:none}.win.hung>.body::after{content:"Not responding";position:absolute;inset:0;display:grid;place-items:center;font-weight:600}
+#apps button.slide{transition:translate .2s var(--ease)!important}#apps button.lifted{transition:none!important;z-index:2;transform:scale(1.08);box-shadow:0 6px 16px #0004}.win .title .tabs>.tab{touch-action:none}
+
+/* title bars never run under the window buttons */
+body .win .title>span.chrome{flex:1 1 0;min-width:0;overflow:hidden}
+body .win[data-id] .title>button{flex:none}
+body .win[data-id=explorer] .chrome .tabs{flex:0 1 auto;min-width:0;overflow:hidden}
+body .win[data-id=explorer] .chrome .tab.on{flex:0 1 170px;width:auto;min-width:56px;overflow:hidden}
+body .win[data-id=explorer] .chrome .drag{flex:1 1 0;min-width:0}
+body .win[data-id=explorer] .chrome input{flex:0 1 170px;width:0}
+@container (max-width:680px){body .win[data-id=explorer] .chrome :is([title=History],[title^=Refresh]){display:none}}
+@container (max-width:500px){body .win[data-id=explorer] .chrome :is([title^=Forward],[title="New tab"],[title=Preview]){display:none}}
+body .win .title .chrome .pills{overflow-x:auto;scrollbar-width:none}
+.win[data-id=settings]{container-type:inline-size}
+@container (max-width:560px){.win[data-id=settings] .chrome .appname{display:none}.win[data-id=settings] .split>div.dash{grid-template-columns:minmax(0,1fr);overflow-x:hidden}.win[data-id=settings] .split>div.dash>*{grid-column:1/-1!important;min-width:0}.win[data-id=settings] .split .row{flex-wrap:wrap;gap:8px}}
+/* Explorer: sidebar, sections, views */
+.win[data-id=explorer] :is(.body,.pane){min-height:0}
+#shell .win .side{overflow:hidden auto;min-height:0;box-sizing:border-box;scrollbar-width:thin}
+.side>*{flex:none}.side button span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.side-split{width:5px;flex:none;cursor:col-resize;touch-action:none}.side-split:is(:hover,:active,:focus-visible){background:var(--accent)}
+#shell .side.mini button{width:34px;height:34px;justify-content:center;padding:0}.side.mini span,.side.mini button.on::before{display:none}.side.mini small{font-size:0;height:14px}.side.mini small::after{font-size:11px}
+.acc{cursor:pointer;user-select:none}.acc::after{content:"▾";margin-left:6px;font-size:11px}.acc.shut::after{content:"▸"}.files [hidden]{display:none!important}
+@container (max-width:640px){#shell .side{width:56px!important}.side-split{display:none}.side small{font-size:0;height:14px}.side small::after{font-size:11px}}
+.win .status{flex:none;display:flex;align-items:center;gap:4px}.status span{flex:1;white-space:nowrap;overflow:hidden}.status button{border:0;background:none;color:inherit;font:inherit;padding:2px 8px;border-radius:6px;cursor:pointer}.status button:hover{background:#8892a833}
+.win .files.grid.i-l>button{width:148px;height:156px}.win .files.grid.i-l>button>img{width:96px;height:96px}
+.win .files.grid.i-s>button{width:88px;height:80px;gap:4px}.win .files.grid.i-s>button>img{width:32px;height:32px}
+.win .files.compact{flex-direction:column;flex-wrap:wrap;align-content:flex-start}.win .files.compact>button{width:200px;height:30px;flex:none;flex-direction:row;justify-content:flex-start;gap:8px;padding:0 8px}.win .files.compact>button>img{width:18px;height:18px}.win .files.compact>h3{width:200px;flex:none}

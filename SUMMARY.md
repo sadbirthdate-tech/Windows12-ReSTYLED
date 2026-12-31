@@ -28,6 +28,14 @@ Project: `win12-context-menus.zip`. Open `os/index.html` (with installer) or `os
 - Edge searches open inside the app, with results from **Wikipedia, not Bing**.
 - Right panel layout fixed, both expanded and collapsed.
 
+## Disks and This PC
+- This PC (desktop icon and Explorer sidebar) shows folders and drives with capacity bars.
+- Two simulated disks: a 512 GB NVMe (System, C:, Recovery) and a 1 TB SATA (D:, 400 GB unallocated).
+- Disk Management (Start, search, or right-click in This PC): new volume, rename, extend, shrink, format, delete.
+- Windows system items on C: are protected. Terminal switches drives with `d:`.
+- Start menu search stays in place while the list scrolls.
+- Not done: installer partition choices don't carry into Windows; copying doesn't check free space.
+
 ## Not verified
 - Full installer run and laptop mode.
 - Startup sound and how the animations feel.

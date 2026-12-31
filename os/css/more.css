@@ -1,0 +1,64 @@
+/* progress on the taskbar icon, unread badge, flashing */
+#apps button.prog::before{content:"";position:absolute;left:6px;bottom:0;height:3px;width:calc((100% - 12px)*var(--prog,0));border-radius:2px;background:#2fb344;z-index:3;transition:width .15s linear}
+#apps button .badge{position:absolute;top:2px;right:2px;min-width:14px;height:14px;padding:0 3px;border-radius:7px;background:#d13438;color:#fff;font:700 10px/14px "Segoe UI",system-ui,sans-serif;text-align:center;pointer-events:none;box-shadow:0 0 0 1.5px #fff8}
+@keyframes tbflash{0%,100%{background:transparent}50%{background:#ff9f1a99}}
+#apps button.flash{animation:tbflash 1s ease-in-out 5}
+@media (prefers-reduced-motion:reduce){#apps button.flash{animation:none;background:#ff9f1a66}}
+/* dialogs */
+.dlg-scrim{position:absolute;inset:0;z-index:99999;display:grid;place-items:center;background:#0006;animation:dlgin .12s ease-out}
+.dlg-scrim.modeless{inset:auto;top:64px;right:24px;background:none;display:block;pointer-events:none}
+.dlg{pointer-events:auto;min-width:320px;max-width:min(440px,92vw);padding:20px 22px 16px;border-radius:12px;background:#f9f9fb;color:#1b1b1f;border:1px solid #0002;box-shadow:0 18px 48px #0005;font:14px/1.4 "Segoe UI",system-ui,sans-serif}
+.dlg h3{margin:0 0 6px;font-size:18px;font-weight:600}.dlg p{margin:0 0 14px;opacity:.8}
+.dlg label{display:block;margin:8px 0;font-size:13px}.dlg label.chk{display:flex;gap:8px;align-items:center}.dlg input:not([type=checkbox]){display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:6px 8px;border:1px solid #0003;border-bottom:2px solid var(--accent,#0a5be6);border-radius:6px;background:#fff;color:inherit;font:inherit}
+.dlg-btns{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}.dlg-btns button{min-width:84px;padding:6px 14px;border-radius:6px;border:1px solid #0003;background:#fff;color:inherit;font:inherit;cursor:pointer}
+.dlg-btns button:hover{background:#eef2fb}.dlg-btns button.primary{background:var(--accent,#0a5be6);border-color:transparent;color:#fff}.dlg-btns button.primary:hover{filter:brightness(1.1)}.dlg button:focus-visible,.dlg input:focus-visible{outline:2px solid var(--accent,#0a5be6);outline-offset:1px}
+body[data-theme=Dark] .dlg{background:#2b2b30;color:#f3f3f5;border-color:#fff2}body[data-theme=Dark] .dlg input:not([type=checkbox]){background:#1e1e22;border-color:#fff3}body[data-theme=Dark] .dlg-btns button{background:#3a3a40;border-color:#fff2}body[data-theme=Dark] .dlg-btns button:hover{background:#45454c}
+@keyframes dlgin{from{opacity:0}}@media (prefers-reduced-motion:reduce){.dlg-scrim{animation:none}}
+/* calculator extras */
+.calc-bar{display:flex;gap:6px;padding:4px 6px}.calc-bar button{flex:1;padding:3px 6px;border-radius:6px;border:1px solid #0002;background:#fff6;color:inherit;font:inherit;font-size:12px;cursor:pointer}
+.calc-hist{max-height:90px;overflow:auto;padding:4px 10px;font-size:12px;opacity:.85}.keys.sci{margin-bottom:6px}.keys.sci button{font-size:13px}
+/* photo bar */
+.ph-bar button{min-width:28px}
+.keys.sci{flex:0 0 auto}
+.dlg p{white-space:pre-line}
+mark.pf{background:#ffe066;color:#000;border-radius:2px}mark.pf.cur{background:#ff9f1a}
+.calc-bases{padding:4px 12px;font:12px/1.5 Consolas,monospace;opacity:.9;overflow:hidden;text-overflow:ellipsis}.calc-bases div{white-space:nowrap}
+/* tabbed dialogs / properties */
+.dlg.tabs{width:min(420px,94vw);max-width:none}.dlg-tabstrip{display:flex;gap:2px;border-bottom:1px solid #0002;margin:6px 0 0}.dlg-tabstrip button{padding:6px 12px;border:0;border-bottom:2px solid transparent;background:none;color:inherit;font:inherit;cursor:pointer;border-radius:6px 6px 0 0}
+.dlg-tabstrip button[aria-selected=true]{border-bottom-color:var(--accent,#0a5be6);font-weight:600}.dlg-tabstrip button:hover{background:#8892a822}
+.dlg-panels{min-height:290px;max-height:60vh;overflow:auto;padding:12px 2px}.dlg-panel[hidden]{display:none}
+.pr-head{display:flex;gap:10px;align-items:center;padding-bottom:10px;margin-bottom:8px;border-bottom:1px solid #0002}.pr-head img{width:34px;height:34px}.pr-head b{font-size:15px;word-break:break-all}
+.dlg-rows{display:grid;grid-template-columns:110px 1fr;gap:6px 10px;margin:0;font-size:13px}.dlg-rows dt{opacity:.7}.dlg-rows dd{margin:0;word-break:break-word}.dlg-rows.pr-det{grid-template-columns:130px 1fr}
+.pr-attr{display:flex;gap:12px;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid #0002;flex-wrap:wrap}.pr-attr small{opacity:.7}
+.pr-lab{margin:10px 0 4px;font-size:13px}.pr-list{display:grid;border:1px solid #0003;border-radius:6px;overflow:hidden}.pr-list button{text-align:left;padding:6px 10px;border:0;background:none;color:inherit;font:inherit;cursor:pointer}.pr-list button[aria-pressed=true]{background:color-mix(in srgb,var(--accent,#0a5be6) 18%,transparent)}
+.pr-tbl{display:grid;gap:2px;padding:4px 0}.pr-perm+button,.dlg-panel>button{margin-top:10px;padding:5px 14px;border-radius:6px;border:1px solid #0003;background:#fff6;color:inherit;font:inherit;cursor:pointer}
+.pr-empty{padding:30px 10px;text-align:center;border:1px dashed #0003;border-radius:8px;opacity:.75}.pr-donut{width:130px;margin:14px auto 0;color:inherit}
+.pr-tool{padding:10px 0;border-bottom:1px solid #0002}.pr-tool p{margin:2px 0 8px;font-size:13px;opacity:.8}.pr-tool button{padding:5px 14px;border-radius:6px;border:1px solid #0003;background:#fff6;color:inherit;font:inherit;cursor:pointer}
+/* Task Manager performance: compact rail, bounded graph, spec panel */
+.win[data-id=taskmgr] .tm-perf{grid-template-columns:minmax(190px,235px) minmax(0,1fr);align-items:start;overflow:auto}
+.win[data-id=taskmgr] .tm-rail{grid-auto-rows:auto;align-content:start;gap:6px}
+.win[data-id=taskmgr] .tm-res{min-height:58px;padding:7px 9px}.win[data-id=taskmgr] .tm-res .mini{width:72px;height:44px}.tm-res small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;line-height:1.35}.tm-res span{min-width:0}
+.win[data-id=taskmgr] .tm-main{container-type:inline-size;gap:8px;align-self:start}
+.tm-main header{gap:12px;flex-wrap:wrap}.tm-main header .hw{font-size:13px;opacity:.8;text-align:right}
+.win[data-id=taskmgr] .tm-main .big{flex:none;height:clamp(140px,32vh,320px);min-height:0}
+.tm-top{display:flex;justify-content:space-between}.tm-top small,.tm-axis small{opacity:.7}
+.tm-body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px 22px;margin-top:6px}
+.tm-main dl.live{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px;align-content:start}.tm-main dl.live dd{font-size:21px;font-weight:500}.tm-main dl.live dt{font-size:12px}
+.tm-main dl.spec{display:grid;grid-template-columns:max-content 1fr;gap:3px 14px;align-content:start;font-size:12.5px}.tm-main dl.spec dt{opacity:.7}.tm-main dl.spec dd{font-size:12.5px;font-weight:500;overflow-wrap:anywhere}
+.tm-main .tm-note{font-size:11px;opacity:.6;margin-top:4px}
+@container (max-width:520px){.tm-body{grid-template-columns:1fr}.tm-main dl.live{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.win[data-id=taskmgr] .tm-perf{grid-template-columns:1fr}}
+/* sign-in: the desktop eases in (wallpaper settles, shell fades, taskbar rises, icons appear in turn) */
+@keyframes si-wall{from{opacity:0;transform:scale(1.06);filter:blur(10px) saturate(.7)}to{opacity:1;transform:none;filter:none}}
+@keyframes si-shell{from{opacity:0}to{opacity:1}}
+@keyframes si-bar{from{opacity:0;transform:translateY(100%)}to{opacity:1;transform:none}}
+@keyframes si-pop{from{opacity:0;transform:translateY(10px) scale(.9)}to{opacity:1;transform:none}}
+body.signin #wall{animation:si-wall .9s cubic-bezier(.2,.7,.2,1) both}
+body.signin #shell{animation:si-shell .6s ease-out .1s both}
+body.signin #bar{animation:si-bar .6s cubic-bezier(.2,.8,.2,1) .35s both}
+body.signin #apps>*{animation:si-pop .45s cubic-bezier(.2,.8,.2,1) both}
+body.signin #apps>:nth-child(1){animation-delay:.55s}body.signin #apps>:nth-child(2){animation-delay:.61s}body.signin #apps>:nth-child(3){animation-delay:.67s}body.signin #apps>:nth-child(4){animation-delay:.73s}body.signin #apps>:nth-child(5){animation-delay:.79s}body.signin #apps>:nth-child(6){animation-delay:.85s}body.signin #apps>:nth-child(n+7){animation-delay:.9s}
+body.signin #icons>*{animation:si-pop .5s ease-out .4s both}
+/* tall windows: the graph takes the spare height instead of leaving a gap under the panel */
+.win[data-id=taskmgr] .tm-perf{align-items:stretch}.win[data-id=taskmgr] .tm-main{align-self:stretch}
+.win[data-id=taskmgr] .tm-main .big{flex:1 0 clamp(140px,32vh,320px);height:auto;max-height:560px}

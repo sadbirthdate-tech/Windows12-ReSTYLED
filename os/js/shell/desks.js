@@ -29,9 +29,13 @@ addEventListener('keydown',e=>{if(body.dataset.s!=='desktop')return;
  if(e.altKey&&e.code==='KeyQ'){e.preventDefault();switcher(e.shiftKey?-1:1)}else if(e.ctrlKey&&e.altKey&&/Arrow(Left|Right)/.test(e.key)){e.preventDefault();e.stopImmediatePropagation();hide();go(cur+(e.key==='ArrowRight'?1:-1))}else if(e.key==='Escape'&&mode){e.stopImmediatePropagation();hide()}},true);
 addEventListener('keyup',e=>{if(mode==='alt'&&e.key==='Alt'){e.preventDefault();const t=over.querySelector('.thumb.on');t?front(t.dataset.id):hide()}});
 const docPath=(n,p=[])=>{const at=p.reduce((x,i)=>x.kids[i],D.fs);if(at===n)return p;for(let i=0;i<(at.kids?.length||0);i++){const r=docPath(n,[...p,i]);if(r)return r}};
-OS.hibernate=()=>{D.hib={desks,cur,panel:OS.panel.get(),wins:Object.entries(wins).sort((a,b)=>a[1].style.zIndex-b[1].style.zIndex).map(([id,w])=>({id,desk:desk(w),css:['left','top','width','height'].map(k=>w.style[k]),min:w.classList.contains('min'),max:w.classList.contains('max'),state:w.snap?.(),doc:id==='notepad'&&OS.doc?docPath(OS.doc):null}))};
+const snapshot=()=>({desks,cur,panel:OS.panel.get(),wins:Object.entries(wins).sort((a,b)=>a[1].style.zIndex-b[1].style.zIndex).map(([id,w])=>({id,desk:desk(w),css:['left','top','width','height'].map(k=>w.style[k]),min:w.classList.contains('min'),max:w.classList.contains('max'),state:w.snap?.(),doc:id==='notepad'&&OS.doc?docPath(OS.doc):null}))});
+OS.snapshot=()=>{D.session=snapshot();save()};
+setInterval(()=>{if(body.dataset.s==='desktop')OS.snapshot()},2000);
+addEventListener('pagehide',()=>{if(body.dataset.s==='desktop')OS.snapshot()});
+OS.hibernate=()=>{D.hib=snapshot();
  save();OS.panel.set(null);Object.keys(wins).forEach(close);OS.go('shutdown')};
-function resume(){const h=D.hib;if(!h)return;delete D.hib;save();Object.keys(wins).forEach(close);desks=h.desks;cur=0;
- for(const s of h.wins){OS.doc=s.doc?s.doc.reduce((x,i)=>x.kids[i],D.fs):null;open(s.id);const w=wins[s.id];['left','top','width','height'].forEach((k,i)=>w.style[k]=s.css[i]);w.classList.toggle('min',s.min);w.classList.toggle('max',s.max);if(s.state)w.load?.(s.state);w.dataset.desk=s.desk}
+function resume(){const h=D.hib||(!Object.keys(wins).length&&D.session);if(!h)return;delete D.hib;save();Object.keys(wins).forEach(close);desks=h.desks;cur=0;
+ for(const s of h.wins){if(s.id.includes('#'))OS.register(s.id);OS.doc=s.doc?s.doc.reduce((x,i)=>x.kids[i],D.fs):null;open(s.id);const w=wins[s.id];['left','top','width','height'].forEach((k,i)=>w.style[k]=s.css[i]);w.classList.toggle('min',s.min);w.classList.toggle('max',s.max);if(s.state)w.load?.(s.state);w.dataset.desk=s.desk}
  cur=h.cur;paint();OS.panel.set(h.panel)}
 new MutationObserver(()=>{const s=body.dataset.s;if(s!=='desktop')hide();if(s==='off'||s==='firmware'){desks=['Desktop 1'];cur=0}if(s==='desktop')setTimeout(resume)}).observe(body,{attributeFilter:['data-s']});})();

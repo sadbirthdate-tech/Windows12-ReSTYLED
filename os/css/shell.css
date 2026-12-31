@@ -17,7 +17,7 @@ body[data-theme=Dark] #icons button{color:#fff}#icons button:is(:hover,:focus){b
 #snap{background:#0a5be633;border:2px solid var(--accent);border-radius:10px;opacity:0;pointer-events:none;transition:opacity .15s;z-index:4}
 #menu{z-index:6;min-width:200px;padding:6px;border-radius:10px;background:var(--glass);box-shadow:var(--glass-shadow);display:flex;flex-direction:column}#menu[hidden]{display:none}#menu button{background:none;text-align:left;height:36px}#menu button:hover{background:#0a5be61f}
 body[data-theme=Dark] :is(.win,#bar,#menu){color:#F2F4F8;background:linear-gradient(135deg,#282C35,#2C2935);border-color:#5A6275}
-body{--l:0px;--t:0px;--r:0px}body[data-s=desktop] #wall,#shell>#stage{left:var(--l);top:var(--t);right:var(--r);transition:left var(--panel) var(--ease),top var(--panel) var(--ease),right var(--panel) var(--ease),opacity var(--login)}
+body{--l:0px;--t:0px;--r:0px}#shell>#stage{left:var(--l);top:var(--t);right:var(--r);transition:opacity var(--login)}
 body[data-s=desktop] #wall{bottom:64px}body.sizing :is(#wall,#stage,.panel){transition:none!important}.win{max-width:100%;max-height:100%}
 #shell>.panel{background:var(--glass);box-shadow:var(--glass-shadow);z-index:3;transition:transform var(--panel) var(--ease),width .24s,height .24s,visibility var(--panel);visibility:hidden}
 #left{left:0;top:0;bottom:64px;transform:translateX(-100%)}#right{right:0;top:0;bottom:64px;transform:translateX(100%)}#top{left:0;right:0;top:0;transform:translateY(-100%)}

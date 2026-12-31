@@ -2,9 +2,9 @@
 OS.pages={};let items=D.news?.items||[],state=items.length?'':'Loading news…';
 const register=()=>items.forEach((n,i)=>OS.pages['story'+(i+1)]=[n.title,['home'],n.img,n.text,n.url]);register();
 const read=k=>{open('browser');wins.browser.openUrl(k)};
-function news(){const box=$('left').firstChild;if(!box.children.length)return;box.querySelector('.news')?.remove();const n=el('div','news full','<h3>In the news · Wikipedia</h3>');
+function news(){const box=$('left').querySelector('.st-scroll');if(!box)return;box.querySelector('.news')?.remove();const n=el('div','news full','<h3>In the news · Wikipedia</h3>');
  items.forEach((x,i)=>{const b=el('button','','<img alt=""><span></span>');b.firstChild.src=x.img;b.lastChild.textContent=x.title;b.onclick=()=>read('story'+(i+1));n.append(b)});
- if(state){const m=el('button','',state);m.style.gridColumn='1/-1';m.onclick=load;n.append(m)}box.children[1].after(n);box.children[1].style.cssText='padding:0;height:auto;flex:none;overflow:visible';watch.takeRecords()}
+ if(state){const m=el('button','',state);m.style.gridColumn='1/-1';m.onclick=load;n.append(m)}box.children[0].after(n);box.children[0].style.cssText='padding:0;height:auto;flex:none;overflow:visible';watch.takeRecords()}
 const watch=new MutationObserver(()=>{news();if(Date.now()-(D.news?.at||0)>18e5)load()});watch.observe($('left').firstChild,{childList:true});
 let busy=false;
 async function feed(daysAgo){const d=new Date(Date.now()-daysAgo*864e5),p=v=>String(v).padStart(2,'0');
@@ -37,7 +37,7 @@ function refresh(){icons.animate([{opacity:0},{opacity:1}],250);layout()}
 function sort(by){const size=b=>(OS.fsapi.get(['Desktop'])?.kids.find(k=>k.name===b.textContent)?.text||'').length,type=b=>b.textContent.split('.')[1]||'';
  [...icons.children].sort((a,b)=>(by==='Size'?size(a)-size(b):by==='Item type'?type(a).localeCompare(type(b)):0)||a.textContent.localeCompare(b.textContent)).forEach(n=>icons.append(n));D.iconPos={};save();layout()}
 function desktopMenu(x,y){const F=OS.fsapi,set=(k,v)=>{V[k]=v;if(k==='size'||(k==='auto'&&v))D.iconPos={};save();layout()};
- show(x,y,[['View ›',()=>sub(x,y,[...['Large','Medium','Small'].map(s=>[tick(V.size===s,s+' icons'),()=>set('size',s)]),[tick(V.auto,'Auto arrange icons'),()=>set('auto',!V.auto)],[tick(V.grid,'Align icons to grid'),()=>set('grid',!V.grid)],[tick(V.show,'Show desktop icons'),()=>set('show',!V.show)]])],
+ show(x,y,[['Full screen (OS shortcuts)',()=>OS.fullscreen()],['View ›',()=>sub(x,y,[...['Large','Medium','Small'].map(s=>[tick(V.size===s,s+' icons'),()=>set('size',s)]),[tick(V.auto,'Auto arrange icons'),()=>set('auto',!V.auto)],[tick(V.grid,'Align icons to grid'),()=>set('grid',!V.grid)],[tick(V.show,'Show desktop icons'),()=>set('show',!V.show)]])],
  ['Sort by ›',()=>sub(x,y,['Name','Size','Item type'].map(s=>[s,()=>sort(s)]))],['Refresh',refresh],
  ...(F.hasClip()?[['Paste',()=>F.paste(['Desktop'])]]:[]),...(D.bin.length?[['Undo delete',()=>F.restore([D.bin.at(-1).node.name])]]:[]),
  ['New ›',()=>sub(x,y,[['Folder',()=>F.make(['Desktop'],true)],['Text Document',()=>F.make(['Desktop'])]])],

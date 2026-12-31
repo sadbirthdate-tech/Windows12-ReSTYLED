@@ -1,7 +1,7 @@
 (()=>{const $=id=>document.getElementById(id),D=OS.state.data,save=()=>OS.state.save(),{apps,open,show,el,img,start,powerItems,wins,close}=OS.ui,body=document.body,shell=$('shell'),stage=$('stage');
 const size=D.panels=D.panels||{left:380,top:280,right:356},def={left:380,top:280,right:356};
 D.q=D.q||{'Wi-Fi':true,Bluetooth:false,'Airplane mode':false,'Night light':false,'Do not disturb':false};D.vol??=50;D.bright??=100;D.notes=D.notes||[];
-const P={},home=new Map;let cur=null,audio;
+const P={};let cur=null,audio;
 for(const n of ['left','top','right']){const p=el('section','panel','<div class="inner"></div><i class="edge" tabindex="0" role="separator" aria-label="Resize panel"></i>');p.id=n;shell.append(p);P[n]=p;const g=p.lastChild;
  const set=(v,snap)=>{if(n==='top')v=Math.max(160,Math.min(innerHeight*.5,v));else{v=Math.min(v,480);if(snap)v=v<220?64:[356,380,480].filter(x=>n==='left'?x>=380:x!==380).reduce((a,b)=>Math.abs(b-v)<Math.abs(a-v)?b:a);else v=Math.max(64,v)}size[n]=v;layout()};
  g.onpointerdown=e=>{g.setPointerCapture(e.pointerId);body.classList.add('sizing');g.onpointermove=m=>set(n==='left'?m.clientX:n==='right'?innerWidth-m.clientX:m.clientY)};
@@ -11,9 +11,7 @@ for(const n of ['left','top','right']){const p=el('section','panel','<div class=
   if(n==='top')set(size[n]+(i?40:-40));else{const s=[64,...(n==='left'?[380,480]:[356,480])],j=s.indexOf(size[n]);set(s[Math.max(0,Math.min(2,j+(i?1:-1)))])}save()}}
 function layout(){for(const n in P){const p=P[n],on=cur===n;p.classList.toggle('open',on);p.style[n==='top'?'height':'width']=size[n]+'px';p.classList.toggle('rail',n!=='top'&&size[n]<220)}
  const v=n=>cur===n?size[n]+'px':'0px';body.style.setProperty('--l',v('left'));body.style.setProperty('--t',v('top'));body.style.setProperty('--r',v('right'));
- const W=innerWidth-(cur==='left'?size.left:cur==='right'?size.right:0),H=innerHeight-54-(cur==='top'?size.top:0);
- for(const w of stage.querySelectorAll('.win')){if(!home.has(w))home.set(w,[w.offsetLeft,w.offsetTop]);const [x,y]=home.get(w);w.style.left=Math.max(0,Math.min(x,W-Math.min(w.offsetWidth,W)))+'px';w.style.top=Math.max(0,Math.min(y,H-Math.min(w.offsetHeight,H)))+'px'}
- if(!cur)home.clear()}
+}
 function toggle(n){cur=cur===n?null:n;if(cur)render[cur]();layout()}
 function beep(f=660){if(!D.vol)return;audio=audio||new AudioContext;const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=f;g.gain.setValueAtTime(D.vol/600,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.25);o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+.25)}
 const fx=()=>{$('night').style.opacity=D.q['Night light']?.18:0;$('dim').style.opacity=(100-D.bright)/100*.6};
@@ -26,13 +24,14 @@ const render={
  left(){const q=el('input','full find-app'),list=el('div','inner'),recent=el('div','full recent'),foot=el('div','foot');q.placeholder='Search apps and notes';q.setAttribute('aria-label','Search');list.style.cssText='padding:0;height:auto';
   const head=t=>{const h=el('h3','full');h.textContent=t;return h},walk=(n,path=[])=>(n.kids||[]).flatMap(k=>k.kids?walk(k,[...path,k.name]):[[k,path]]);
   const openFile=f=>{if(wins.notepad?.dirty)return open('notepad');if(/\.(png|jpg)$/i.test(f.name))return OS.showPic(f.name);if(wins.notepad)close('notepad');OS.doc=f;open('notepad')};
+  let all=false;const allBtn=btn('All apps',()=>{all=!all;allBtn.textContent=all?'Back':'All apps';draw()},'full allapps');
   const draw=()=>{const t=q.value.toLowerCase(),hits=Object.entries(apps).filter(([id,a])=>a.name.toLowerCase().includes(t)||(t&&id==='notepad'&&(D.note||'').toLowerCase().includes(t)));
-   list.classList.toggle('appgrid',!t);list.replaceChildren(...(t?[]:[head('Apps')]),...hits.map(([id,a])=>{const b=btn(img(id)+`<span>${a.name}</span>`,()=>open(id),'item');b.title=a.name;return b}));if(!hits.length)list.textContent='No results';recent.hidden=!!t};
+   list.classList.toggle('appgrid',!t&&!all);if(all&&!t){let letter='';list.replaceChildren(head('All apps'),...hits.sort((a,b)=>a[1].name.localeCompare(b[1].name)).flatMap(([id,a])=>{const b=btn(img(id)+`<span>${a.name}</span>`,()=>open(id),'item');b.title=a.name;const c=a.name[0].toUpperCase();if(c===letter)return[b];letter=c;return[head(c),b]}));recent.hidden=true;return}list.replaceChildren(...(t?[]:[head('Apps')]),...hits.map(([id,a])=>{const b=btn(img(id)+`<span>${a.name}</span>`,()=>open(id),'item');b.title=a.name;return b}));if(!hits.length)list.textContent='No results';recent.hidden=!!t};
   const files=walk(D.fs).slice(0,4);recent.append(head('Files'),...files.map(([f,path])=>{const b=btn(`<img src="assets/icons/${/\.(png|jpg)$/i.test(f.name)?'image':'doc'}.svg" alt=""><span><b></b><small></small></span>`,()=>openFile(f),'file');b.querySelector('b').textContent=f.name;b.querySelector('small').textContent=path.join(' › ')||'This PC';return b}));if(!files.length)recent.hidden=true;
-  q.oninput=draw;q.onkeydown=e=>{if(e.key==='Enter')list.querySelector('button')?.click()};draw();const gap=el('div');gap.style.flex=1;
-  const who=el('span','who full','<i></i><b></b>');who.querySelector('b').textContent=D.user;who.querySelector('i').textContent=(D.user||'U')[0].toUpperCase();const p=powerBtn();p.title='Power';p.setAttribute('aria-label','Power');foot.append(who,p);fill('left',q,list,recent,gap,foot)},
+  q.oninput=draw;q.onkeydown=e=>{if(e.key==='Enter')list.querySelector('button')?.click()};draw();const gap=el('div');gap.style.flex=1;const sc=el('div','st-scroll');
+  const who=el('span','who full','<i></i><b></b>');who.querySelector('b').textContent=D.user;who.querySelector('i').textContent=(D.user||'U')[0].toUpperCase();const p=powerBtn();p.title='Power';p.setAttribute('aria-label','Power');foot.append(who,p);sc.append(allBtn,list,recent,gap);fill('left',q,sc,foot)},
  top(){const c=el('div');c.id='cards';D.notes.forEach((m,i)=>{const n=el('div','note','<b></b><p></p>');n.children[0].textContent=m[0];n.children[1].textContent=m[1];n.append(btn('Dismiss',()=>{D.notes.splice(i,1);save();render.top()}));c.append(n)});if(!D.notes.length)c.textContent='No new notifications';
-  const d=btn('Do not disturb',()=>{D.q['Do not disturb']^=1;save();render.top()});d.setAttribute('aria-pressed',!!D.q['Do not disturb']);const h=el('div','grid');h.append(d,btn('Clear all',()=>{D.notes=[];save();render.top()}));fill('top',h,c)},
+  const d=btn('Do not disturb',()=>{D.q['Do not disturb']^=1;save();render.top()});d.setAttribute('aria-pressed',!!D.q['Do not disturb']);const h=el('div','grid');h.append(d,btn('Clear all',()=>{D.notes=[];save();render.top()}),btn('Close',()=>toggle('top')));fill('top',h,c)},
  right(){const now=new Date,view=new Date(now.getFullYear(),now.getMonth()+month,1),first=view.getDay(),days=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
   const cal=el('div','full calbox'),head=el('header'),title=el('b'),grid=el('div','cal',['Su','Mo','Tu','We','Th','Fr','Sa'].map(x=>`<b>${x}</b>`).join('')+'<span></span>'.repeat(first)+Array.from({length:days},(_,i)=>`<span class="${!month&&i+1===now.getDate()?'now':''}">${i+1}</span>`).join(''));
   title.textContent=view.toLocaleDateString([],{month:'long',year:'numeric'});const step=(label,text,to)=>{const b=btn(text,()=>{month=to();render.right();P.right.querySelector(`[aria-label="${label}"]`).focus()});b.title=label;b.setAttribute('aria-label',label);return b};
