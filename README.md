@@ -23,7 +23,7 @@ For a better experience, use Chrome or Edge, then right-click the desktop and ch
 
 ## Real assistant replies (optional)
 
-Copy `.env.example` to `.env`, add your free key from https://console.groq.com, and start it again with the start script. The key stays on your computer. The chat is limited to three messages a day to keep usage predictable. Do NOT share your `.env` file!
+This version of Windows12-ReSTYLED uses real AI assistant, though not really linked to any of the OS features yet, but can reply through the Groq API. You can use it at anytime! (Capped at 3 messages.)
 
 ## Key Insights
 
